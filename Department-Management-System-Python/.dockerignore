@@ -1,0 +1,5 @@
+.env
+department.db
+*.db
+backups/
+__pycache__/

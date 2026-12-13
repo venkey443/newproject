@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Department Management System</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ========== LOGIN ========== -->
+  <section id="loginView" class="login-wrap">
+    <form id="loginForm" class="login-card">
+      <div class="brand-mark">DM</div><h1>Department Portal</h1>
+      <p class="muted">Sign in to manage your department</p>
+      <label>Username<input name="username" required placeholder="Enter username" autocomplete="username" autofocus></label>
+      <label>Password
+        <span class="pw-wrap"><input id="loginPassword" name="password" type="password" required placeholder="Enter password" autocomplete="current-password"><button type="button" class="pw-toggle" id="togglePw">Show</button></span>
+      </label>
+      <button class="primary full" id="loginBtn">Sign in</button>
+      <p id="loginMessage" class="message" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- ========== APP ========== -->
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <div class="side-brand"><span class="brand-mark">DM</span><div><b>Dept. Manager</b><small>Administration</small></div></div>
+      <nav>
+        <button class="nav active" data-page="dashboard">▦ <span>Dashboard</span></button>
+        <button class="nav" data-page="students">♙ <span>Students</span></button>
+        <button class="nav" data-page="faculty">♧ <span>Faculty</span></button>
+        <button class="nav" data-page="courses">▤ <span>Courses</span></button>
+        <button class="nav" data-page="attendance">✓ <span>Attendance</span></button>
+        <button class="nav" data-page="account">⚙ <span>Account</span></button>
+      </nav>
+      <button id="logoutBtn" class="logout">↪ Log out</button>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><p class="eyebrow">COLLEGE ADMINISTRATION</p><h2 id="pageTitle">Dashboard</h2></div><div class="admin-chip">● <span id="adminName">Admin</span></div></header>
+
+      <!-- Dashboard -->
+      <section id="dashboardPage" class="page">
+        <div class="welcome"><div><p class="eyebrow light">DEPARTMENT MANAGEMENT</p><h1>Welcome back, <span id="welcomeName">Admin</span>!</h1><p>Here is your department overview.</p></div><div class="welcome-icon">▦</div></div>
+        <div class="stats">
+          <article class="stat"><span class="stat-icon blue">♙</span><p>Total Students</p><strong id="studentCount">0</strong></article>
+          <article class="stat"><span class="stat-icon purple">♧</span><p>Total Faculty</p><strong id="facultyCount">0</strong></article>
+          <article class="stat"><span class="stat-icon orange">▤</span><p>Total Courses</p><strong id="courseCount">0</strong><small class="stat-sub" id="activeCourseCount"></small></article>
+          <article class="stat"><span class="stat-icon green">✓</span><p>Present Today</p><strong id="presentCount">0</strong><small class="stat-sub" id="absentCount"></small></article>
+        </div>
+        <div class="panel"><h3>Quick information</h3><p class="muted">Use the left menu to add students, manage faculty, create courses and record attendance.</p></div>
+      </section>
+
+      <!-- Students -->
+      <section id="studentsPage" class="page hidden">
+        <div class="section-head"><div><h3>Student Records</h3><p class="muted">Add, edit and manage department students.</p></div><button class="primary" id="addStudentBtn">+ Add Student</button></div>
+        <div id="studentFormWrap" class="panel hidden"><h3 id="studentFormTitle">Add Student</h3><form id="studentForm" class="form-grid">
+          <input name="roll_no" placeholder="Roll number *" required><input name="name" placeholder="Student name *" required>
+          <input name="email" type="email" placeholder="Email"><input name="department" placeholder="Department / Branch *" required>
+          <input name="year_level" placeholder="Year (e.g. 1st Year)"><div class="form-actions"><button class="primary" id="studentSaveBtn">Save Student</button><button type="button" class="secondary" id="cancelStudent">Cancel</button></div>
+        </form></div>
+        <div class="panel"><input id="studentSearch" class="search" placeholder="Search by name or roll number..."><div class="table-wrap"><table><thead><tr><th>Roll No.</th><th>Name</th><th>Email</th><th>Department</th><th>Year</th><th>Action</th></tr></thead><tbody id="studentsBody"></tbody></table></div></div>
+      </section>
+
+      <!-- Faculty -->
+      <section id="facultyPage" class="page hidden">
+        <div class="section-head"><div><h3>Faculty Records</h3><p class="muted">Manage department teaching staff.</p></div><button class="primary" id="addFacultyBtn">+ Add Faculty</button></div>
+        <div id="facultyFormWrap" class="panel hidden"><h3 id="facultyFormTitle">Add Faculty</h3><form id="facultyForm" class="form-grid">
+          <input name="name" placeholder="Faculty name *" required><input name="email" type="email" placeholder="Email">
+          <input name="subject" placeholder="Subject *" required><input name="phone" placeholder="Phone number">
+          <div class="form-actions"><button class="primary" id="facultySaveBtn">Save Faculty</button><button type="button" class="secondary" id="cancelFaculty">Cancel</button></div>
+        </form></div>
+        <div class="panel table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Subject</th><th>Phone</th><th>Courses</th><th>Action</th></tr></thead><tbody id="facultyBody"></tbody></table></div>
+      </section>
+
+      <!-- Courses -->
+      <section id="coursesPage" class="page hidden">
+        <div class="section-head"><div><h3>Courses</h3><p class="muted">Maintain course information, status and teachers.</p></div><button class="primary" id="addCourseBtn">+ Add Course</button></div>
+        <div id="courseFormWrap" class="panel hidden"><h3 id="courseFormTitle">Add Course</h3><form id="courseForm" class="form-grid">
+          <input name="course_code" placeholder="Course code *" required><input name="course_name" placeholder="Course name *" required>
+          <input name="duration" placeholder="Duration (e.g. 1 Semester)">
+          <select name="faculty_id" id="courseFaculty"><option value="">Teacher: not assigned</option></select>
+          <select name="is_active" id="courseActive"><option value="1">Status: Active</option><option value="0">Status: Inactive</option></select>
+          <div class="form-actions"><button class="primary" id="courseSaveBtn">Save Course</button><button type="button" class="secondary" id="cancelCourse">Cancel</button></div>
+        </form></div>
+
+        <div class="panel">
+          <h3>Course details</h3>
+          <select id="courseSelect" class="course-select"><option value="">Select a course to see its teacher…</option></select>
+          <div id="courseDetail" class="course-detail"><p class="muted">Choose a course above (or click a row in the table) to see its status and teacher details.</p></div>
+        </div>
+
+        <div class="panel">
+          <div class="filters"><label>Show<select id="courseStatusFilter"><option value="all">All courses</option><option value="active">Active only</option><option value="inactive">Inactive only</option></select></label></div>
+          <div class="table-wrap"><table><thead><tr><th>Code</th><th>Course Name</th><th>Duration</th><th>Teacher</th><th>Status</th><th>Action</th></tr></thead><tbody id="coursesBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- Attendance -->
+      <section id="attendancePage" class="page hidden">
+        <div class="section-head"><div><h3>Attendance</h3><p class="muted">Tick several students and mark them in one click, then save.</p></div></div>
+        <div class="panel">
+          <div class="filters">
+            <label>Date<input type="date" id="attendanceDate" required></label>
+            <label>Department<select id="attDept"><option value="">All</option></select></label>
+            <label>Year<select id="attYear"><option value="">All</option></select></label>
+            <label class="grow">Search<input id="attSearch" class="search" placeholder="Name or roll number"></label>
+          </div>
+          <div class="att-summary" id="attSummary"></div>
+          <div class="toolbar">
+            <span id="attSelectedCount" class="muted">0 selected</span>
+            <button type="button" class="btn-present" id="markPresentBtn">Mark selected Present</button>
+            <button type="button" class="btn-absent" id="markAbsentBtn">Mark selected Absent</button>
+            <button type="button" class="secondary" id="clearSelBtn">Clear selection</button>
+            <span class="spacer"></span>
+            <button type="button" class="primary" id="saveAttendanceBtn">Save Attendance</button>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th class="check-col"><input type="checkbox" id="attSelectAll" title="Select all shown"></th><th>Roll No.</th><th>Student</th><th>Department</th><th>Year</th><th>Status</th></tr></thead><tbody id="attMarkBody"></tbody></table></div>
+        </div>
+        <div class="panel">
+          <div class="section-head tight"><h3>Attendance records</h3><div class="filters inline"><label>Date<input type="date" id="historyDate"></label><button type="button" class="secondary" id="historyClear">Show recent</button></div></div>
+          <div class="table-wrap"><table><thead><tr><th>Roll No.</th><th>Student</th><th>Date</th><th>Status</th><th>Action</th></tr></thead><tbody id="attendanceBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- Account -->
+      <section id="accountPage" class="page hidden">
+        <div class="section-head"><div><h3>Account</h3><p class="muted">Signed in as <b id="accountName"></b>.</p></div></div>
+        <div class="panel narrow"><h3>Change password</h3>
+          <form id="passwordForm" class="stack">
+            <input type="password" name="current_password" placeholder="Current password *" autocomplete="current-password" required>
+            <input type="password" name="new_password" placeholder="New password (min 8 characters) *" autocomplete="new-password" minlength="8" required>
+            <input type="password" name="confirm_password" placeholder="Confirm new password *" autocomplete="new-password" minlength="8" required>
+            <div class="form-actions"><button class="primary">Update password</button></div>
+            <p id="passwordMessage" class="message" role="alert"></p>
+          </form>
+        </div>
+      </section>
+      <div id="toast" class="toast"></div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body></html>
